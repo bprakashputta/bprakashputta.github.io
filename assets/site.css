@@ -358,3 +358,31 @@ a.cred:hover .cred-text small { color: var(--signal); }
 @media (max-width: 640px) { .creds-row { display: block; } .creds-row .label { display: block; margin-bottom: 14px; } }
 .btn.icon { width: 44px; padding: 0; justify-content: center; }
 @media (max-width: 1200px) { .creds-row { display: block; } .creds-row .label { display: block; margin-bottom: 14px; } }
+
+/* Hire me on: brand-mark buttons, same voice as the Vetted & certified row */
+.hire { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 16px; }
+.hire .label { margin-right: 4px; }
+.hire-btn { --brand: var(--ink); display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 18px 0 8px; border: 1px solid var(--rule); border-radius: 999px; background: var(--card); color: var(--ink); text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.hire-btn.toptal { --brand: #204ecf; --brand-hi: #3d6cf0; }
+.hire-btn.upwork { --brand: #14a800; --brand-hi: #2bc016; }
+.hire-mark { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #fff; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.hire-mark svg { width: 20px; height: 20px; }
+.hire-text { display: flex; flex-direction: column; line-height: 1.2; }
+.hire-text b { font-weight: 600; font-size: 15px; }
+.hire-text small { margin-top: 2px; font-family: var(--mono); font-size: 11px; color: var(--ink-3); letter-spacing: .02em; }
+.hire-arr { margin-left: 6px; font-family: var(--mono); color: var(--ink-3); transition: transform .2s, color .2s; }
+.hire-btn:hover, .hire-btn:focus-visible { border-color: var(--brand-hi); transform: translateY(-2px); box-shadow: 0 12px 28px -14px var(--brand); text-decoration: none; outline: none; }
+.hire-btn:focus-visible { box-shadow: 0 0 0 2px var(--brand-hi); }
+.hire-btn:hover .hire-mark { transform: rotate(-8deg) scale(1.06); }
+.hire-btn:hover .hire-arr { transform: translate(2px, -2px); color: var(--brand-hi); }
+.hire-contact { margin-top: 32px; }
+@media (max-width: 640px) {
+  .hire .label { width: 100%; }
+  .hire-btn { flex: 1 1 0; min-width: 0; padding-right: 12px; }
+  .hire-text small { font-size: 10px; }
+  .hire-arr { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hire-btn, .hire-mark, .hire-arr { transition: none; } }
+.hire .label, .hero .hire .label { margin: 0 4px 0 0; display: inline-block; }
+.hire-btn:hover .hire-text b, .hire-btn:focus-visible .hire-text b { color: var(--ink); }
+@media (max-width: 640px) { .hire .label, .hero .hire .label { width: 100%; margin: 0 0 2px; } }
