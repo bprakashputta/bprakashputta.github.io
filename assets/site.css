@@ -318,14 +318,44 @@ pre .hi { color: #ff7a4a; }
   .numbers > div:nth-child(n+3) { border-top: 1px solid var(--rule); }
 }
 
-/* Toptal badge, top-right of the hero beside the headline */
-.hero-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: start; }
-.hero-top #toptal-badge { padding-top: 4px; }
-@media (max-width: 960px) {
-  .hero-top { gap: 28px; }
-  .hero-top #toptal-badge { transform: scale(.85); transform-origin: top right; margin-bottom: -40px; }
+/* Floating credentials card.
+   ≥1440px: open by default, parked in the right margin beside the content.
+   Below: a small pill in the bottom-right corner that opens the same card. */
+.creds { position: fixed; right: 20px; bottom: 20px; z-index: 50; font-family: var(--sans); }
+.creds-pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 10px; border: 1px solid var(--rule); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; box-shadow: 0 10px 30px -12px rgba(0,0,0,.45); font: inherit; text-align: left; transition: transform .2s, border-color .2s; }
+.creds-pill:hover { transform: translateY(-2px); border-color: var(--ink-3); }
+.creds-pill:focus-visible, .creds-close:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.creds-hex { width: 26px; height: 30px; flex: none; background: #25a9ef; clip-path: polygon(50% 0,100% 24%,100% 76%,50% 100%,0 76%,0 24%); position: relative; }
+.creds-hex::after { content: "★"; position: absolute; inset: 3px; display: grid; place-items: center; font-size: 12px; color: #204ecf; background: #fff; clip-path: inherit; }
+.creds-pill-text { display: flex; flex-direction: column; line-height: 1.2; }
+.creds-pill-text b { font-weight: 600; font-size: 13.5px; }
+.creds-pill-text span { font-family: var(--mono); font-size: 11px; color: var(--ink-3); letter-spacing: .02em; }
+
+.creds-panel { display: none; width: 236px; padding: 16px 16px 18px; border: 1px solid var(--rule); border-radius: 18px; background: color-mix(in srgb, var(--card) 92%, transparent); backdrop-filter: blur(10px); box-shadow: 0 24px 60px -20px rgba(0,0,0,.55); }
+.creds[data-open="true"] .creds-pill { display: none; }
+.creds[data-open="true"] .creds-panel { display: block; animation: creds-in .28s ease-out; }
+@keyframes creds-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.creds-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.creds-close { width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; color: var(--ink-3); font-size: 20px; line-height: 1; cursor: pointer; }
+.creds-close:hover { background: var(--paper-2); color: var(--ink); }
+.creds-toptal { display: flex; justify-content: center; height: 232px; }
+.creds-toptal #toptal-badge { transform: scale(.88); transform-origin: top center; }
+.creds-list { list-style: none; margin: 6px 0 0; padding: 12px 0 0; border-top: 1px solid var(--rule); display: grid; gap: 12px; }
+.creds-list li { display: flex; gap: 10px; align-items: flex-start; }
+.creds-list b { display: block; font-weight: 600; font-size: 13.5px; line-height: 1.3; color: var(--ink); }
+.creds-list small { font-family: var(--mono); font-size: 11px; color: var(--ink-3); letter-spacing: .04em; text-transform: uppercase; }
+.creds-tick { flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; color: var(--paper); background: var(--signal); }
+
+/* Wide screens: a slimmer card centred in the empty right margin (content column is 1040px). */
+@media (min-width: 1440px) {
+  .creds { right: calc(((100vw - 1040px) / 2 - 188px) / 2); bottom: auto; top: 50%; transform: translateY(-50%); }
+  .creds-panel { width: 188px; padding: 14px 12px 16px; }
+  .creds-toptal { height: 190px; }
+  .creds-toptal #toptal-badge { transform: scale(.78); }
 }
 @media (max-width: 640px) {
-  .hero-top { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .hero-top #toptal-badge { order: -1; transform: scale(.75); transform-origin: top left; margin-bottom: -64px; }
+  .creds { right: 12px; bottom: 12px; }
+  .creds-panel { width: min(236px, calc(100vw - 24px)); }
 }
+@media (prefers-reduced-motion: reduce) { .creds-panel { animation: none !important; } .creds-pill { transition: none; } }
+@media print { .creds { display: none; } }
