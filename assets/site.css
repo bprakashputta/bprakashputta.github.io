@@ -317,3 +317,15 @@ pre .hi { color: #ff7a4a; }
   .numbers > div:nth-child(odd) { padding-left: 0; border-left: 0; }
   .numbers > div:nth-child(n+3) { border-top: 1px solid var(--rule); }
 }
+
+/* Toptal badge, top-right of the hero beside the headline */
+.hero-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: start; }
+.hero-top #toptal-badge { padding-top: 4px; }
+@media (max-width: 960px) {
+  .hero-top { gap: 28px; }
+  .hero-top #toptal-badge { transform: scale(.85); transform-origin: top right; margin-bottom: -40px; }
+}
+@media (max-width: 640px) {
+  .hero-top { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .hero-top #toptal-badge { order: -1; transform: scale(.75); transform-origin: top left; margin-bottom: -64px; }
+}
