@@ -356,3 +356,5 @@ a.cred:hover .cred-text small { color: var(--signal); }
 }
 @media (prefers-reduced-motion: reduce) { .cred-art, .cred-pop { transition: none; } }
 @media (max-width: 640px) { .creds-row { display: block; } .creds-row .label { display: block; margin-bottom: 14px; } }
+.btn.icon { width: 44px; padding: 0; justify-content: center; }
+@media (max-width: 1200px) { .creds-row { display: block; } .creds-row .label { display: block; margin-bottom: 14px; } }
