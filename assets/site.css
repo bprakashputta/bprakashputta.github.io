@@ -386,3 +386,27 @@ a.cred:hover .cred-text small { color: var(--signal); }
 .hire .label, .hero .hire .label { margin: 0 4px 0 0; display: inline-block; }
 .hire-btn:hover .hire-text b, .hire-btn:focus-visible .hire-text b { color: var(--ink); }
 @media (max-width: 640px) { .hire .label, .hero .hire .label { width: 100%; margin: 0 0 2px; } }
+/* Alignment: label sits above, so both button rows share one left edge and the same 10px gap */
+.hire, .hero .hire { display: grid; grid-template-columns: repeat(2, max-content); gap: 10px; margin-top: 28px; }
+.hire .label, .hero .hire .label { grid-column: 1 / -1; width: auto; margin: 0 0 2px; display: block; }
+.hire-contact { margin-top: 36px; }
+@media (max-width: 640px) {
+  .hire, .hero .hire { grid-template-columns: 1fr 1fr; }
+  .hire-btn { width: 100%; }
+}
+/* One block per CTA group: rows share both the left and the right edge */
+.cta { display: inline-grid; grid-template-columns: minmax(0, 1fr); max-width: 100%; margin-top: 32px; }
+.cta > .links, .cta > .hire { margin-top: 0; }
+.cta > * + * { margin-top: 28px !important; }
+.cta .links { flex-wrap: nowrap; }
+.cta .links > .btn { flex: 1 1 auto; justify-content: center; }
+.cta .links > .btn.icon { flex: 0 0 44px; }
+.cta .hire { grid-template-columns: 1fr 1fr; }
+.cta .hire-btn { padding-right: 16px; }
+.cta-contact { margin-top: 36px; }
+.cta-contact > .hire { margin-top: 0 !important; }
+@media (max-width: 640px) {
+  .cta { display: grid; width: 100%; }
+  .cta .links { display: grid; grid-template-columns: 1fr 1fr; }
+  .cta-contact .links { grid-template-columns: repeat(3, 1fr); }
+}
